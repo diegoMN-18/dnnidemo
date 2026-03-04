@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>DENNI Shop — SeeMe Wearable</title>
+<link rel="icon" type="image/png" href="DENNI%20LOGO.png">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --primary:#0f1e3a;
+    --accent:#9b59b6;
+    --accent-light:#b77fcc;
+    --secondary:#1e90ff;
+    --white:#ffffff;
+    --dark:#0a0f1a;
+    --light:#f4f6fa;
+    --gradient: linear-gradient(135deg, #9b59b6 0%, #1e90ff 100%);
+  }
+
+  *{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins', sans-serif;
+  }
+
+  html{
+    scroll-behavior:smooth;
+  }
+
+  body{
+    background:#0a0f1a;
+    color:#e9eef5;
+  }
+
+  /* Header */
+  header{
+    background:rgba(10,15,26,0.95);
+    padding:16px 5%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    border-bottom:1px solid rgba(255,255,255,0.05);
+    position:sticky;
+    top:0;
+    z-index:60;
+    backdrop-filter:blur(12px);
+  }
+
+  header h1{
+    color:var(--white);
+    font-size:1.5rem;
+    font-weight:800;
+    letter-spacing:4px;
+  }
+
+  nav ul{
+    list-style:none;
+    display:flex;
+    gap:24px;
+    align-items:center;
+  }
+
+  nav a{
+    text-decoration:none;
+    color:rgba(255,255,255,0.9);
+    font-weight:500;
+    transition:all 0.3s ease;
+    position:relative;
+    padding:8px 0;
+  }
+
+  nav a::after{
+    content:'';
+    position:absolute;
+    bottom:0;
+    left:0;
+    width:0;
+    height:2px;
+    background:var(--accent);
+    transition:width 0.3s ease;
+  }
+
+  nav a:hover{
+    color:var(--accent-light);
+  }
+
+  nav a:hover::after{
+    width:100%;
+  }
+
+  .btn-shop{
+    background:var(--gradient);
+    color:white;
+    padding:10px 24px;
+    border-radius:8px;
+    font-weight:600;
+  }
+
+  .btn-shop::after{
+    display:none;
+  }
+
+  .mobile-menu-btn{
+    display:none;
+    background:none;
+    border:none;
+    color:white;
+    font-size:1.5rem;
+    cursor:pointer;
+  }
+
+  /* Shop Hero */
+  .shop-hero{
+    background:linear-gradient(135deg,rgba(155,89,182,0.2),rgba(30,144,255,0.15));
+    color:white;
+    text-align:center;
+    padding:100px 5% 60px;
+    position:relative;
+    overflow:hidden;
+  }
+
+  .shop-hero::before{
+    content:'';
+    position:absolute;
+    inset:0;
+    background:radial-gradient(circle at 30% 50%, rgba(155,89,182,0.15), transparent 50%),
+                radial-gradient(circle at 70% 50%, rgba(30,144,255,0.1), transparent 50%);
+    animation:pulse 8s ease-in-out infinite;
+  }
+
+  @keyframes pulse{
+    0%,100%{opacity:0.5;}
+    50%{opacity:1;}
+  }
+
+  .shop-hero h2{
+    font-size:2.8rem;
+    margin-bottom:16px;
+    font-weight:800;
+    position:relative;
+  }
+
+  .shop-hero p{
+    font-size:1.2rem;
+    opacity:0.9;
+    max-width:600px;
+    margin:0 auto;
+    position:relative;
+  }
+
+  .shop-hero .hero-tag{
+    display:inline-block;
+    padding:8px 20px;
+    background:rgba(155,89,182,0.2);
+    border-radius:20px;
+    font-size:0.85rem;
+    font-weight:600;
+    margin-bottom:20px;
+    position:relative;
+  }
+
+  /* Products Section */
+  .products{
+    padding:80px 5%;
+    max-width:1400px;
+    margin:0 auto;
+  }
+
+  .products-header{
+    text-align:center;
+    margin-bottom:60px;
+  }
+
+  .products-header h3{
+    font-size:2.2rem;
+    color:var(--white);
+    margin-bottom:12px;
+    font-weight:800;
+  }
+
+  .products-header p{
+    color:rgba(255,255,255,0.7);
+    font-size:1.1rem;
+    max-width:600px;
+    margin:0 auto;
+  }
+
+  .product-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+    gap:30px;
+  }
+
+  .product-card{
+    background:linear-gradient(180deg,rgba(255,255,255,0.03),rgba(255,255,255,0.01));
+    border-radius:20px;
+    border:1px solid rgba(255,255,255,0.05);
+    padding:30px;
+    text-align:center;
+    transition:all 0.3s ease;
+    position:relative;
+    overflow:hidden;
+  }
+
+  .product-card:hover{
+    transform:translateY(-8px);
+    border-color:rgba(155,89,182,0.3);
+    box-shadow:0 30px 60px rgba(0,0,0,0.4);
+  }
+
+  .product-badge{
+    position:absolute;
+    top:20px;
+    right:20px;
+    background:var(--gradient);
+    padding:6px 16px;
+    border-radius:20px;
+    font-size:0.75rem;
+    font-weight:600;
+  }
+
+  .product-image{
+    height:220px;
+    background:linear-gradient(135deg,rgba(155,89,182,0.15),rgba(30,144,255,0.15));
+    border-radius:16px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:5rem;
+    margin-bottom:24px;
+    position:relative;
+    overflow:hidden;
+  }
+
+  .product-card h4{
+    color:var(--white);
+    font-size:1.4rem;
+    margin-bottom:12px;
+    font-weight:700;
+  }
+
+  .product-card p{
+    color:rgba(255,255,255,0.65);
+    font-size:0.95rem;
+    line-height:1.7;
+    margin-bottom:20px;
+    min-height:80px;
+  }
+
+  .product-features{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    justify-content:center;
+    margin-bottom:20px;
+  }
+
+  .feature-tag{
+    background:rgba(255,255,255,0.05);
+    padding:6px 14px;
+    border-radius:20px;
+    font-size:0.8rem;
+    color:rgba(255,255,255,0.7);
+  }
+
+  .price{
+    font-size:2rem;
+    font-weight:800;
+    color:var(--accent-light);
+    margin-bottom:20px;
+  }
+
+  .price span{
+    font-size:1rem;
+    color:rgba(255,255,255,0.5);
+    font-weight:400;
+  }
+
+  .btn-add-cart{
+    width:100%;
+    padding:16px;
+    background:var(--gradient);
+    border:none;
+    border-radius:10px;
+    color:white;
+    font-weight:700;
+    cursor:pointer;
+    transition:opacity 0.3s ease, transform 0.2s ease;
+    font-size:1rem;
+  }
+
+  .btn-add-cart:hover{
+    opacity:0.9;
+    transform:translateY(-2px);
+  }
+
+  /* SIM Card Section */
+  .sim-section{
+    background:linear-gradient(180deg,rgba(15,30,58,0.3),transparent);
+    padding:80px 5%;
+  }
+
+  .sim-card{
+    max-width:1000px;
+    margin:0 auto;
+    background:linear-gradient(135deg,rgba(155,89,182,0.1),rgba(30,144,255,0.05));
+    border-radius:24px;
+    padding:50px;
+    border:1px solid rgba(255,255,255,0.05);
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:40px;
+    align-items:center;
+  }
+
+  .sim-info h4{
+    font-size:1.8rem;
+    color:var(--white);
+    margin-bottom:16px;
+    font-weight:700;
+  }
+
+  .sim-info p{
+    color:rgba(255,255,255,0.7);
+    line-height:1.8;
+    margin-bottom:20px;
+  }
+
+  .sim-features{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+  }
+
+  .sim-feature{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    color:rgba(255,255,255,0.8);
+  }
+
+  .sim-feature-icon{
+    width:40px;
+    height:40px;
+    background:var(--gradient);
+    border-radius:10px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:1rem;
+  }
+
+  .sim-price-section{
+    text-align:center;
+    background:rgba(255,255,255,0.02);
+    padding:30px;
+    border-radius:16px;
+  }
+
+  .sim-price{
+    font-size:2.5rem;
+    font-weight:800;
+    color:var(--white);
+    margin-bottom:8px;
+  }
+
+  .sim-price span{
+    font-size:1rem;
+    color:rgba(255,255,255,0.5);
+    font-weight:400;
+  }
+
+  .btn-add-sim{
+    margin-top:20px;
+    padding:14px 32px;
+    background:var(--gradient);
+    border:none;
+    border-radius:10px;
+    color:white;
+    font-weight:700;
+    cursor:pointer;
+    transition:opacity 0.3s ease;
+  }
+
+  .btn-add-sim:hover{
+    opacity:0.9;
+  }
+
+  /* Cart Section */
+  .cart-section{
+    padding:80px 5%;
+    max-width:1000px;
+    margin:0 auto;
+  }
+
+  .cart-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:30px;
+    padding-bottom:20px;
+    border-bottom:1px solid rgba(255,255,255,0.1);
+  }
+
+  .cart-header h3{
+    font-size:2rem;
+    color:var(--white);
+    font-weight:700;
+  }
+
+  .cart-items{
+    display:flex;
+    flex-direction:column;
+    gap:16px;
+    margin-bottom:30px;
+  }
+
+  .cart-item{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:rgba(255,255,255,0.02);
+    padding:20px;
+    border-radius:12px;
+    border:1px solid rgba(255,255,255,0.05);
+  }
+
+  .cart-item-info{
+    flex:1;
+  }
+
+  .cart-item-name{
+    color:var(--white);
+    font-weight:600;
+    font-size:1.1rem;
+    margin-bottom:4px;
+  }
+
+  .cart-item-qty{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin-top:8px;
+  }
+
+  .qty-btn{
+    width:32px;
+    height:32px;
+    background:rgba(255,255,255,0.1);
+    border:none;
+    border-radius:6px;
+    color:white;
+    cursor:pointer;
+    font-size:1rem;
+    transition:background 0.3s ease;
+  }
+
+  .qty-btn:hover{
+    background:var(--gradient);
+  }
+
+  .cart-item-price{
+    color:var(--accent-light);
+    font-weight:700;
+    font-size:1.2rem;
+  }
+
+  .cart-remove{
+    background:none;
+    border:none;
+    color:#ff6b6b;
+    cursor:pointer;
+    font-size:1.2rem;
+    padding:8px;
+    transition:opacity 0.3s ease;
+  }
+
+  .cart-remove:hover{
+    opacity:0.7;
+  }
+
+  .cart-empty{
+    text-align:center;
+    padding:60px 20px;
+    color:rgba(255,255,255,0.5);
+  }
+
+  .cart-empty-icon{
+    font-size:4rem;
+    margin-bottom:20px;
+  }
+
+  .cart-summary{
+    background:rgba(255,255,255,0.02);
+    padding:30px;
+    border-radius:16px;
+    border:1px solid rgba(255,255,255,0.05);
+  }
+
+  .summary-row{
+    display:flex;
+    justify-content:space-between;
+    padding:12px 0;
+    border-bottom:1px solid rgba(255,255,255,0.05);
+  }
+
+  .summary-row:last-child{
+    border-bottom:none;
+  }
+
+  .summary-label{
+    color:rgba(255,255,255,0.7);
+  }
+
+  .summary-value{
+    color:var(--white);
+    font-weight:600;
+  }
+
+  .summary-total{
+    margin-top:16px;
+    padding-top:16px;
+    border-top:2px solid rgba(155,89,182,0.3);
+  }
+
+  .total-amount{
+    font-size:2rem;
+    font-weight:800;
+    color:var(--accent-light);
+  }
+
+  .btn-checkout{
+    width:100%;
+    padding:18px;
+    background:var(--gradient);
+    border:none;
+    border-radius:10px;
+    color:white;
+    font-weight:700;
+    cursor:pointer;
+    font-size:1.1rem;
+    margin-top:20px;
+    transition:opacity 0.3s ease, transform 0.2s ease;
+  }
+
+  .btn-checkout:hover{
+    opacity:0.9;
+    transform:translateY(-2px);
+  }
+
+  .btn-checkout:disabled{
+    opacity:0.5;
+    cursor:not-allowed;
+    transform:none;
+  }
+
+  /* Comparison Section */
+  .comparison-section{
+    padding:80px 5%;
+    background:linear-gradient(180deg,transparent,rgba(15,30,58,0.2));
+  }
+
+  .comparison-header{
+    text-align:center;
+    margin-bottom:50px;
+  }
+
+  .comparison-header h3{
+    font-size:2rem;
+    color:var(--white);
+    margin-bottom:12px;
+    font-weight:700;
+  }
+
+  .comparison-table{
+    max-width:1000px;
+    margin:0 auto;
+    overflow-x:auto;
+  }
+
+  table{
+    width:100%;
+    border-collapse:collapse;
+    background:rgba(255,255,255,0.02);
+    border-radius:16px;
+    overflow:hidden;
+  }
+
+  th,td{
+    padding:20px;
+    text-align:left;
+    border-bottom:1px solid rgba(255,255,255,0.05);
+  }
+
+  th{
+    background:rgba(155,89,182,0.1);
+    color:var(--white);
+    font-weight:700;
+    font-size:1.1rem;
+  }
+
+  td{
+    color:rgba(255,255,255,0.7);
+  }
+
+  .best-value{
+    background:rgba(155,89,182,0.05);
+    border-left:3px solid var(--accent);
+  }
+
+  /* Footer */
+  footer{
+    background:rgba(0,0,0,0.3);
+    padding:40px 5%;
+    text-align:center;
+    border-top:1px solid rgba(255,255,255,0.05);
+  }
+
+  footer p{
+    color:rgba(255,255,255,0.5);
+  }
+
+  footer a{
+    color:var(--accent-light);
+    text-decoration:none;
+  }
+
+  /* Toast Notification */
+  .toast{
+    position:fixed;
+    bottom:30px;
+    right:30px;
+    background:var(--gradient);
+    color:white;
+    padding:16px 24px;
+    border-radius:10px;
+    box-shadow:0 10px 40px rgba(0,0,0,0.4);
+    transform:translateX(150%);
+    transition:transform 0.3s ease;
+    z-index:1000;
+    font-weight:600;
+  }
+
+  .toast.show{
+    transform:translateX(0);
+  }
+
+  /* Responsive */
+  @media(max-width:900px){
+    .sim-card{
+      grid-template-columns:1fr;
+    }
+
+    .shop-hero h2{
+      font-size:2rem;
+    }
+
+    nav ul{
+      display:none;
+    }
+
+    .mobile-menu-btn{
+      display:block;
+    }
+
+    .product-grid{
+      grid-template-columns:1fr;
+    }
+  }
+</style>
+<script src="https://sites.super.myninja.ai/_assets/ninja-daytona-script.js"></script>
+</head>
+<body>
+
+<header>
+  <h1>DENNI</h1>
+  <nav>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="index.html#features">Features</a></li>
+      <li><a href="index.html#pricing">Pricing</a></li>
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+      <li><a href="shop.html" class="btn-shop">Shop</a></li>
+    </ul>
+  </nav>
+  <button class="mobile-menu-btn" onclick="toggleMenu()">☰</button>
+</header>
+
+<section class="shop-hero">
+  <span class="hero-tag">🛡️ Official DENNI Store</span>
+  <h2>SeeMe Wearable SOS Devices</h2>
+  <p>Protect yourself and your loved ones with our range of smart wearable safety devices. Designed for South Africa, built for anywhere.</p>
+</section>
+
+<section class="products">
+  <div class="products-header">
+    <h3>SeeMe Device Range</h3>
+    <p>Choose the wearable that fits your lifestyle. Every device includes 7-day battery life, live GPS tracking, and 24/7 monitoring.</p>
+  </div>
+
+  <div class="product-grid">
+    <!-- Silicone Watch Edition -->
+    <div class="product-card">
+      <div class="product-badge">BEST SELLER</div>
+      <div class="product-image">⌚</div>
+      <h4>SeeMe Silicone Watch Edition</h4>
+      <p>Water-resistant wearable SOS device with fall detection. Perfect for active lifestyles and everyday protection.</p>
+      <div class="product-features">
+        <span class="feature-tag">GPS Tracking</span>
+        <span class="feature-tag">Fall Detection</span>
+        <span class="feature-tag">Water Resistant</span>
+        <span class="feature-tag">7-Day Battery</span>
+      </div>
+      <div class="price">R899 <span>once-off</span></div>
+      <button class="btn-add-cart" onclick="addToCart('SeeMe Silicone Watch', 899, 'watch')">Add to Cart</button>
+    </div>
+
+    <!-- SeeMe Wristband -->
+    <div class="product-card">
+      <div class="product-badge">PREMIUM</div>
+      <div class="product-image">⌚</div>
+      <h4>SeeMe Wristband Pro</h4>
+      <p>Advanced model with extended battery, enhanced audio capture, and premium build quality. For those who demand the best.</p>
+      <div class="product-features">
+        <span class="feature-tag">Live Voice Stream</span>
+        <span class="feature-tag">Fall Detection</span>
+        <span class="feature-tag">Extended Battery</span>
+        <span class="feature-tag">Premium Audio</span>
+      </div>
+      <div class="price">R1,899 <span>once-off</span></div>
+      <button class="btn-add-cart" onclick="addToCart('SeeMe Wristband Pro', 1899, 'wristband')">Add to Cart</button>
+    </div>
+
+    <!-- SeeMe Pendant -->
+    <div class="product-card">
+      <div class="product-badge">DISCREET</div>
+      <div class="product-image">📿</div>
+      <h4>SeeMe Pendant</h4>
+      <p>Discreet pendant design with GPS, GSM, and live voice stream. Ideal for elderly users and anyone who prefers subtle protection.</p>
+      <div class="product-features">
+        <span class="feature-tag">Discreet Design</span>
+        <span class="feature-tag">GPS & GSM</span>
+        <span class="feature-tag">Live Voice</span>
+        <span class="feature-tag">Lightweight</span>
+      </div>
+      <div class="price">R1,499 <span>once-off</span></div>
+      <button class="btn-add-cart" onclick="addToCart('SeeMe Pendant', 1499, 'pendant')">Add to Cart</button>
+    </div>
+  </div>
+</section>
+
+<!-- SIM Card Section -->
+<section class="sim-section">
+  <div class="sim-card">
+    <div class="sim-info">
+      <h4>Multi-Network SIM Card</h4>
+      <p>Required for all SeeMe devices. Provides nationwide coverage with automatic network switching between Vodacom and MTN. Your SOS always gets through.</p>
+      <div class="sim-features">
+        <div class="sim-feature">
+          <div class="sim-feature-icon">📡</div>
+          <span>Vodacom + MTN Coverage</span>
+        </div>
+        <div class="sim-feature">
+          <div class="sim-feature-icon">🔄</div>
+          <span>Auto Network Switch</span>
+        </div>
+        <div class="sim-feature">
+          <div class="sim-feature-icon">🌍</div>
+          <span>Nationwide Coverage</span>
+        </div>
+        <div class="sim-feature">
+          <div class="sim-feature-icon">📶</div>
+          <span>Better Signal Reliability</span>
+        </div>
+      </div>
+    </div>
+    <div class="sim-price-section">
+      <div class="sim-price">R35 <span>/month</span></div>
+      <p style="color:rgba(255,255,255,0.6);margin-top:8px;">Billed monthly</p>
+      <button class="btn-add-sim" onclick="addSimToCart()">Add SIM to Cart</button>
+      <p style="font-size:0.85rem;color:rgba(255,255,255,0.5);margin-top:16px;">One SIM required per device</p>
+    </div>
+  </div>
+</section>
+
+<!-- Product Comparison -->
+<section class="comparison-section">
+  <div class="comparison-header">
+    <h3>Device Comparison</h3>
+    <p>Find the perfect SeeMe device for your needs</p>
+  </div>
+  <div class="comparison-table">
+    <table>
+      <thead>
+        <tr>
+          <th>Feature</th>
+          <th>Silicone Watch</th>
+          <th class="best-value">Wristband Pro</th>
+          <th>Pendant</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Price</td>
+          <td>R899</td>
+          <td class="best-value">R1,899</td>
+          <td>R1,499</td>
+        </tr>
+        <tr>
+          <td>GPS Tracking</td>
+          <td>✓</td>
+          <td class="best-value">✓</td>
+          <td>✓</td>
+        </tr>
+        <tr>
+          <td>Live Voice Stream</td>
+          <td>✓</td>
+          <td class="best-value">✓ Premium</td>
+          <td>✓</td>
+        </tr>
+        <tr>
+          <td>Fall Detection</td>
+          <td>✓</td>
+          <td class="best-value">✓ Advanced</td>
+          <td>✗</td>
+        </tr>
+        <tr>
+          <td>Water Resistant</td>
+          <td>✓</td>
+          <td class="best-value">✓ IP67</td>
+          <td>✗</td>
+        </tr>
+        <tr>
+          <td>Battery Life</td>
+          <td>7 days</td>
+          <td class="best-value">8 days</td>
+          <td>7 days</td>
+        </tr>
+        <tr>
+          <td>Best For</td>
+          <td>Active Users</td>
+          <td class="best-value">Premium Users</td>
+          <td>Elderly / Discreet</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- Cart Section -->
+<section class="cart-section">
+  <div class="cart-header">
+    <h3>Your Cart</h3>
+    <button onclick="clearCart()" style="background:none;border:none;color:#ff6b6b;cursor:pointer;font-size:0.9rem;">Clear Cart</button>
+  </div>
+  
+  <div id="cart-items" class="cart-items">
+    <div class="cart-empty">
+      <div class="cart-empty-icon">🛒</div>
+      <p>Your cart is empty. Add some devices to get started!</p>
+    </div>
+  </div>
+
+  <div id="cart-summary" class="cart-summary" style="display:none;">
+    <div class="summary-row">
+      <span class="summary-label">Subtotal</span>
+      <span class="summary-value">R<span id="subtotal">0</span></span>
+    </div>
+    <div class="summary-row">
+      <span class="summary-label">SIM Cards (Monthly)</span>
+      <span class="summary-value">R<span id="sim-cost">0</span>/month</span>
+    </div>
+    <div class="summary-row summary-total">
+      <span class="summary-label">Total</span>
+      <span class="summary-value total-amount">R<span id="total">0</span></span>
+    </div>
+    <button class="btn-checkout" onclick="checkout()">Proceed to Checkout</button>
+    <p style="font-size:0.85rem;color:rgba(255,255,255,0.5);margin-top:16px;text-align:center;">
+      ✓ Free shipping on orders over R2,000<br>
+      ✓ 12-month warranty included<br>
+      ✓ 30-day money-back guarantee
+    </p>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 DENNI — Guarding What Matters Most | <a href="index.html#terms">Terms & Conditions</a> | <a href="index.html#contact">Contact</a></p>
+</footer>
+
+<!-- Toast Notification -->
+<div class="toast" id="toast"></div>
+
+<script>
+let cart = [];
+let simCount = 0;
+
+function addToCart(name, price, type) {
+  const existingItem = cart.find(item => item.name === name);
+  if (existingItem) {
+    existingItem.quantity++;
+  } else {
+    cart.push({ name, price, type, quantity: 1 });
+  }
+  updateCart();
+  showToast(`${name} added to cart!`);
+}
+
+function addSimToCart() {
+  simCount++;
+  updateCart();
+  showToast(`SIM Card added to cart!`);
+}
+
+function removeFromCart(index) {
+  cart.splice(index, 1);
+  updateCart();
+  showToast('Item removed from cart');
+}
+
+function updateQuantity(index, change) {
+  cart[index].quantity += change;
+  if (cart[index].quantity <= 0) {
+    cart.splice(index, 1);
+  }
+  updateCart();
+}
+
+function clearCart() {
+  cart = [];
+  simCount = 0;
+  updateCart();
+  showToast('Cart cleared');
+}
+
+function updateCart() {
+  const cartItemsDiv = document.getElementById('cart-items');
+  const cartSummaryDiv = document.getElementById('cart-summary');
+  
+  if (cart.length === 0 && simCount === 0) {
+    cartItemsDiv.innerHTML = `
+      <div class="cart-empty">
+        <div class="cart-empty-icon">🛒</div>
+        <p>Your cart is empty. Add some devices to get started!</p>
+      </div>
+    `;
+    cartSummaryDiv.style.display = 'none';
+    return;
+  }
+
+  let html = '';
+  let subtotal = 0;
+
+  cart.forEach((item, index) => {
+    subtotal += item.price * item.quantity;
+    html += `
+      <div class="cart-item">
+        <div class="cart-item-info">
+          <div class="cart-item-name">${item.name}</div>
+          <div class="cart-item-qty">
+            <button class="qty-btn" onclick="updateQuantity(${index}, -1)">−</button>
+            <span>${item.quantity}</span>
+            <button class="qty-btn" onclick="updateQuantity(${index}, 1)">+</button>
+          </div>
+        </div>
+        <div class="cart-item-price">R${(item.price * item.quantity).toLocaleString()}</div>
+        <button class="cart-remove" onclick="removeFromCart(${index})">×</button>
+      </div>
+    `;
+  });
+
+  if (simCount > 0) {
+    html += `
+      <div class="cart-item">
+        <div class="cart-item-info">
+          <div class="cart-item-name">Multi-Network SIM Card</div>
+          <div class="cart-item-qty">
+            <button class="qty-btn" onclick="changeSimCount(-1)">−</button>
+            <span>${simCount}</span>
+            <button class="qty-btn" onclick="changeSimCount(1)">+</button>
+          </div>
+        </div>
+        <div class="cart-item-price">R${simCount * 35}/mo</div>
+        <button class="cart-remove" onclick="removeSim()">×</button>
+      </div>
+    `;
+  }
+
+  cartItemsDiv.innerHTML = html;
+  
+  const simCost = simCount * 35;
+  const total = subtotal + simCost;
+  
+  document.getElementById('subtotal').textContent = subtotal.toLocaleString();
+  document.getElementById('sim-cost').textContent = simCost.toLocaleString();
+  document.getElementById('total').textContent = total.toLocaleString();
+  cartSummaryDiv.style.display = 'block';
+}
+
+function changeSimCount(change) {
+  simCount += change;
+  if (simCount < 0) simCount = 0;
+  updateCart();
+}
+
+function removeSim() {
+  simCount = 0;
+  updateCart();
+  showToast('SIM removed from cart');
+}
+
+function checkout() {
+  if (cart.length === 0 && simCount === 0) {
+    showToast('Your cart is empty!');
+    return;
+  }
+  alert(`Proceeding to checkout!\n\nTotal: R${document.getElementById('total').textContent}\n\nIn a production environment, this would redirect to a payment gateway.`);
+}
+
+function showToast(message) {
+  const toast = document.getElementById('toast');
+  toast.textContent = message;
+  toast.classList.add('show');
+  setTimeout(() => {
+    toast.classList.remove('show');
+  }, 3000);
+}
+
+function toggleMenu() {
+  const nav = document.querySelector('nav ul');
+  nav.style.display = nav.style.display === 'flex' ? 'none' : 'flex';
+  nav.style.flexDirection = 'column';
+  nav.style.position = 'absolute';
+  nav.style.top = '60px';
+  nav.style.left = '0';
+  nav.style.right = '0';
+  nav.style.background = 'rgba(10,15,26,0.98)';
+  nav.style.padding = '20px';
+}
+</script>
+
+</body>
+</html>
